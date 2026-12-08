@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Assistant</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <div>
+          <h1>Support Assistant</h1>
+          <p>Enterprise help desk</p>
+        </div>
+      </div>
+
+      <button id="newSession" class="btn-new" type="button" title="Clear the chat and start a new session">
+        New session
+      </button>
+
+      <dl class="session-info">
+        <div>
+          <dt>Status</dt>
+          <dd><span class="dot" id="statusDot"></span><span id="statusLabel">Checking…</span></dd>
+        </div>
+        <div>
+          <dt>Model</dt>
+          <dd id="modelName">–</dd>
+        </div>
+        <div>
+          <dt>Messages</dt>
+          <dd id="msgCount">0</dd>
+        </div>
+      </dl>
+
+      <p class="rail-note">
+        The assistant remembers this conversation until you start a new session.
+        Please don't share passwords or card numbers.
+      </p>
+    </aside>
+
+    <main class="chat">
+      <div id="banner" class="banner" role="alert" hidden>
+        <span id="bannerText"></span>
+        <button id="bannerClose" type="button" aria-label="Dismiss message">&times;</button>
+      </div>
+
+      <div id="log" class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+      <form id="composer" class="composer" autocomplete="off" novalidate>
+        <div class="composer-box">
+          <label for="input" class="sr-only">Your message</label>
+          <textarea id="input" rows="1" maxlength="4000"
+            placeholder="Describe your issue or ask a question…"></textarea>
+          <button id="send" class="btn-send" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+          </button>
+        </div>
+        <div class="composer-foot">
+          <span>Enter to send, Shift+Enter for a new line</span>
+          <span id="counter" class="counter" hidden></span>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
