@@ -147,5 +147,3 @@ def test_empty_model_reply_is_an_error(monkeypatch):
     assert r.status_code == 502
     assert r.json()["code"] == "empty_response"
 
-def test_ci_failure_simulation():
-    assert 1 == 2
